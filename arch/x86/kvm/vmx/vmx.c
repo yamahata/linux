@@ -2882,9 +2882,6 @@ static int setup_vmcs_config(struct vmcs_config *vmcs_conf,
 	vmcs_conf->vmentry_ctrl        = _vmentry_control;
 	vmcs_conf->misc	= misc_msr;
 
-	/* Forcibly disable guest apic timer until it's fully enabled. */
-	vmcs_conf->cpu_based_3rd_exec_ctrl &= ~TERTIARY_EXEC_GUEST_APIC_TIMER;
-
 #if IS_ENABLED(CONFIG_HYPERV)
 	if (enlightened_vmcs)
 		evmcs_sanitize_exec_ctrls(vmcs_conf);
