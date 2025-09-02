@@ -337,6 +337,7 @@ static void test_l2_set_deadline(void)
 		GUEST_ASSERT(!vmread(GUEST_DEADLINE_PHY, &phy));
 
 		GUEST_ASSERT(!vir || vir == l2_tsc_deadline);
+		GUEST_ASSERT((vir == 0 && phy == 0) || (vir != 0 && phy != 0));
 	}
 }
 
