@@ -2778,6 +2778,8 @@ static void nested_guest_apic_timer(struct kvm_vcpu *vcpu, struct vmcs12 *vmcs12
 
 	guest_deadline = vmx_calc_deadline_l1_to_host(vcpu, guest_deadline);
 
+	pr_err("%s:%d:%s write phy 0x%llx vir 0x%llx\n",
+	       __FILE__, __LINE__, __func__, guest_deadline, guest_deadline_shadow);
 	vmcs_write64(GUEST_DEADLINE_PHY, guest_deadline);
 	vmcs_write64(GUEST_DEADLINE_VIR, guest_deadline_shadow);
 	vmx->nested.guest_deadline_dirty = false;
@@ -4722,6 +4724,11 @@ static void sync_vmcs02_to_vmcs12_rare(struct kvm_vcpu *vcpu,
 		u64 guest_deadline_shadow = vmcs_read64(GUEST_DEADLINE_VIR);
 		u64 guest_deadline = vmcs_read64(GUEST_DEADLINE_PHY);
 
+		WARN_ON(guest_deadline_shadow != 0 && guest_deadline == 0);
+		WARN_ON(guest_deadline_shadow == 0 && guest_deadline != 0);
+
+		pr_err("%s:%d:%s read phy 0x%llx vir 0x%llx\n",
+		       __FILE__, __LINE__, __func__, guest_deadline, guest_deadline_shadow);
 		if (guest_deadline) {
 			guest_deadline = kvm_read_l1_tsc(vcpu, guest_deadline);
 			if (!guest_deadline)

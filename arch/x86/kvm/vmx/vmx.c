@@ -8339,11 +8339,23 @@ void vmx_set_guest_tsc_deadline_virt(struct kvm_vcpu *vcpu,
 	vmcs_write64(GUEST_DEADLINE_VIR, guest_deadline_virt);
 	vmcs_write64(GUEST_DEADLINE_PHY,
 		     vmx_calc_deadline_l1_to_host(vcpu, guest_deadline_virt));
+	pr_err("%s:%d:%s write phy 0x%llx vir 0x%llx\n",
+	       __FILE__, __LINE__, __func__,
+	       vmx_calc_deadline_l1_to_host(vcpu, guest_deadline_virt), guest_deadline_virt);
 }
 
 u64 vmx_get_guest_tsc_deadline_virt(struct kvm_vcpu *vcpu)
 {
-	return vmcs_read64(GUEST_DEADLINE_VIR);
+	u64 vir, phy;
+
+	vir = vmcs_read64(GUEST_DEADLINE_VIR);
+	phy = vmcs_read64(GUEST_DEADLINE_PHY);
+	WARN_ON(vir != 0 && phy == 0);
+	WARN_ON(vir == 0 && phy != 0);
+
+	pr_err("%s:%d:%s read phy 0x%llx vir 0x%llx\n", __FILE__, __LINE__, __func__, phy, vir);
+
+	return vir;
 }
 #endif
 
