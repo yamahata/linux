@@ -143,6 +143,7 @@ TEST_GEN_PROGS_x86 += x86/timer_latency
 TEST_GEN_PROGS_x86 += x86/vmx_apic_timer_hlt_loop
 TEST_GEN_PROGS_x86 += x86/vmx_apic_timer_l2_hlt_loop
 TEST_GEN_PROGS_x86 += x86/vmx_apic_timer_virt_test
+TEST_GEN_PROGS_x86 += x86/vmx_apic_timer_virt_test_min
 TEST_GEN_PROGS_x86 += x86/vmx_apic_timer_virt_vmcs_test
 TEST_GEN_PROGS_x86 += access_tracking_perf_test
 TEST_GEN_PROGS_x86 += coalesced_io_test
