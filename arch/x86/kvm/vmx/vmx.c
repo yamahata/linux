@@ -8754,6 +8754,10 @@ __init int vmx_hardware_setup(void)
 	if (!cpu_has_vmx_apic_timer_virt())
 		enable_apic_timer_virt = false;
 
+	/* WORKAROUND */
+	if (boot_cpu_data.x86 == 19 && boot_cpu_data.x86_model == 1)
+		enable_apic_timer_virt = false;
+
 	if (enable_preemption_timer) {
 		u64 use_timer_freq = 5000ULL * 1000 * 1000;
 
