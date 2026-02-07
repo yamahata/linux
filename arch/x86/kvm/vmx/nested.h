@@ -163,6 +163,12 @@ static inline bool nested_cpu_supports_tertiary_ctls(struct kvm_vcpu *vcpu)
 	return __nested_cpu_supports_tertiary_ctls(&to_vmx(vcpu)->nested.msrs);
 }
 
+/* APIC TIMER VIRTUALIZATION requires in-kernel lapic. */
+static inline bool nested_cpu_can_support_apic_virt_timer(struct kvm_vcpu *vcpu)
+{
+	return kvm_x86_ops.can_use_apic_virt_timer && lapic_in_kernel(vcpu);
+}
+
 static inline bool nested_cpu_has(struct vmcs12 *vmcs12, u32 bit)
 {
 	return vmcs12->cpu_based_vm_exec_control & bit;

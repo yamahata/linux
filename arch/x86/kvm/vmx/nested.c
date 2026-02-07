@@ -1555,7 +1555,9 @@ int vmx_set_vmx_msr(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
 	case MSR_IA32_VMX_TRUE_ENTRY_CTLS:
 	case MSR_IA32_VMX_PROCBASED_CTLS2:
 		return vmx_restore_control_msr(vmx, msr_index, data);
-	case MSR_IA32_VMX_PROCBASED_CTLS3:
+	case MSR_IA32_VMX_PROCBASED_CTLS3: {
+		u64 ctls3;
+
 		if (!__nested_cpu_supports_tertiary_ctls(&vmcs_config.nested))
 			return -EINVAL;
 
@@ -1563,11 +1565,15 @@ int vmx_set_vmx_msr(struct kvm_vcpu *vcpu, struct msr_data *msr_info)
 		if (!msr_info->host_initiated)
 			return -EINVAL;
 
-		if (!vmx_control64_verify(data,
-					  vmcs_config.nested.tertiary_ctls))
+		ctls3 = vmcs_config.nested.tertiary_ctls;
+		if (!nested_cpu_can_support_apic_virt_timer(vcpu))
+			ctls3 &= ~TERTIARY_EXEC_GUEST_APIC_TIMER;
+
+		if (!vmx_control64_verify(data, ctls3))
 			return -EINVAL;
 		vmx->nested.msrs.tertiary_ctls = data;
 		return 0;
+	}
 	case MSR_IA32_VMX_MISC:
 		return vmx_restore_vmx_misc(vmx, data);
 	case MSR_IA32_VMX_CR0_FIXED0:
