@@ -1930,6 +1930,9 @@ static void apic_update_apic_virt_timer(struct kvm_lapic *apic)
 
 void kvm_update_apic_virt_timer(struct kvm_vcpu *vcpu)
 {
+	if (!lapic_in_kernel(vcpu))
+		return;
+
 	apic_update_apic_virt_timer(vcpu->arch.apic);
 }
 EXPORT_SYMBOL_GPL(kvm_update_apic_virt_timer);
