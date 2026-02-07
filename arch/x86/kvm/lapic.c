@@ -1868,6 +1868,9 @@ void kvm_sync_apic_virt_timer(struct kvm_vcpu *vcpu)
 
 	WARN_ON_ONCE(is_guest_mode(vcpu));
 
+	if (!lapic_in_kernel(vcpu))
+		return;
+
 	if (!apic->lapic_timer.apic_virt_timer_in_use)
 		return;
 
@@ -1880,6 +1883,9 @@ void kvm_cancel_apic_virt_timer(struct kvm_vcpu *vcpu)
 	struct kvm_lapic *apic = vcpu->arch.apic;
 
 	WARN_ON_ONCE(!is_guest_mode(vcpu));
+
+	if (!lapic_in_kernel(vcpu))
+		return;
 
 	if (!apic->lapic_timer.apic_virt_timer_in_use)
 		return;
