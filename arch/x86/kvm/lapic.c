@@ -1915,6 +1915,7 @@ static void apic_set_apic_virt_timer(struct kvm_lapic *apic)
 static bool kvm_can_use_apic_virt_timer(struct kvm_vcpu *vcpu)
 {
 	return kvm_x86_ops.can_use_apic_virt_timer &&
+		lapic_in_kernel(vcpu) &&
 		apic_lvt_enabled(vcpu->arch.apic, APIC_LVTT) &&
 		kvm_x86_call(can_use_apic_virt_timer)(vcpu);
 }
