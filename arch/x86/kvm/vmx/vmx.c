@@ -8310,10 +8310,10 @@ bool vmx_can_use_apic_virt_timer(struct kvm_vcpu *vcpu)
 		return false;
 
 	return cpu_has_vmx_apic_timer_virt() &&
+		/* SECONDARY_EXEC_VIRTUAL_INTR_DELIVERY and in-kernel apic */
+		kvm_vcpu_apicv_active(vcpu) &&
 		/* VMX guest virtual timer supports only TSC deadline mode. */
 		kvm_lapic_lvtt_timer_mode(vcpu) == APIC_LVT_TIMER_TSCDEADLINE &&
-		/* Require SECONDARY_EXEC_VIRTUAL_INTR_DELIVERY  */
-		kvm_vcpu_apicv_active(vcpu) &&
 		/* KVM doesn't use RDTSC existing. Safeguard. */
 		!(exec_controls_get(to_vmx(vcpu)) & CPU_BASED_RDTSC_EXITING);
 }
